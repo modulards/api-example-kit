@@ -8,7 +8,6 @@ import type {
   Site,
   SiteAction,
   SiteActionAttributes,
-  SiteActionItemType,
   SiteActionsListInput,
   SiteActionStatus,
   SiteActionStep,
@@ -39,7 +38,7 @@ interface SiteRawAttributes {
 }
 
 interface StepRawAttributes {
-  type: SiteActionItemType;
+  type: string;
   status: SiteActionStatus;
   started_at: string | null;
   completed_at: string | null;
@@ -108,13 +107,12 @@ export function toSiteAction(
     }
   }
 
-  const stepResources = included.filter((r) => r.type === 'site-action-items');
-  const steps: SiteActionStep[] = stepResources.flatMap((step) => {
+  const steps: SiteActionStep[] = related<StepRawAttributes>(resource, included, 'items').flatMap((step) => {
     if (!step.attributes) {
       return [];
     }
 
-    const attributes = step.attributes as unknown as StepRawAttributes;
+    const { attributes } = step;
     return [{
       id: step.id,
       type: attributes.type,
@@ -182,7 +180,7 @@ function siteActionsFilter(input: SiteActionsListInput) {
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-actions/list-site-actions */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/website-actions/operations/list-site-actions */
 export async function fetchSiteActions(event: H3Event, input: SiteActionsListInput = {}): Promise<Page<SiteAction>> {
   const query = toQuery({
     filter: siteActionsFilter(input),
@@ -204,7 +202,7 @@ export async function fetchSiteActions(event: H3Event, input: SiteActionsListInp
   return toPage(data, (resource) => toSiteAction(resource, data.included ?? [], SITE_ACTION_LIST_FIELDS));
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-actions/show-site-action */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/website-actions/operations/retrieve-a-site-action */
 export async function fetchSiteAction(event: H3Event, id: string): Promise<{ action: SiteAction }> {
   const query = toQuery({
     include: ['site', 'items'],
@@ -222,7 +220,7 @@ export async function fetchSiteAction(event: H3Event, id: string): Promise<{ act
   return { action: toSiteAction(data.data, data.included ?? []) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-actions/validate-site-action */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/website-actions/safe-update-validation/approve-or-roll-back-a-safe-update */
 export async function validateSiteAction(
   event: H3Event,
   id: string,

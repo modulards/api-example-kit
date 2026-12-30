@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ManagerActionRequest, ManagerDispatchResult } from '#shared/types/modular';
 import type { SiteItemType } from '#shared/constants/site-items';
+import { MAX_SCHEDULE_DAYS } from '#shared/constants/site-actions';
 
 const props = withDefaults(defineProps<{
   request: ManagerActionRequest | null;
@@ -33,6 +34,7 @@ const upgradeChoice = ref<UpgradeChoice>('safe');
 const validationChoice = ref<ValidationChoice>('automatic');
 const cleanCacheChoice = ref<CleanCacheChoice>('omit');
 const scheduledAt = ref('');
+const scheduledError = shallowRef<string | null>(null);
 const submitting = ref(false);
 
 const isUpgrade = computed(() =>
@@ -129,10 +131,16 @@ function scheduledDateError(): string | null {
     return 'Scheduled time must be in the future.';
   }
 
+  if (date.getTime() > Date.now() + MAX_SCHEDULE_DAYS * 24 * 60 * 60 * 1000) {
+    return `Scheduled time must be at most ${MAX_SCHEDULE_DAYS} days ahead.`;
+  }
+
   return null;
 }
 
-const scheduledError = computed(() => scheduledDateError());
+watch([scheduledAt, upgradeChoice], () => {
+  scheduledError.value = scheduledDateError();
+});
 
 const title = computed(() => {
   switch (props.request?.action) {
@@ -276,7 +284,10 @@ async function onSubmit(): Promise<void> {
     return;
   }
 
-  if (scheduledDateError()) {
+  // The dialog may have been open long enough for the chosen time to pass.
+  scheduledError.value = scheduledDateError();
+
+  if (scheduledError.value) {
     return;
   }
 
@@ -346,6 +357,7 @@ async function onSubmit(): Promise<void> {
             v-if="upgradeChoice === 'scheduled'"
             label="Run at"
             required
+            :description="`Up to ${MAX_SCHEDULE_DAYS} days ahead.`"
             :error="scheduledError ?? undefined"
           >
             <UInput

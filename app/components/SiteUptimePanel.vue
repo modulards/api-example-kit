@@ -35,7 +35,7 @@ const { data, error, status, refresh } = useFetch<SiteUptimeResponse>(
 const uptime = computed(() => data.value?.uptime);
 const pending = computed(() => status.value === 'pending');
 
-// An unmonitored site answers only `configured: false`: https://api.docs.modulards.com/modular-ds-public-api/sites/show-site-uptime
+// An unmonitored site answers `configured: false` and null for the rest: https://api.docs.modulards.com/modular-ds-public-api/uptime-monitor/monitoring-results/retrieve-a-website-s-uptime
 const isConfigured = computed(() => uptime.value?.configured === true);
 
 // Paused monitoring keeps stale figures.

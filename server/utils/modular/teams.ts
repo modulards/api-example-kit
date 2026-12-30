@@ -8,7 +8,7 @@ export interface TeamsListInput {
   page?: number;
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/teams/list-teams */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/teams/list-teams */
 export async function fetchTeams(event: H3Event, input: TeamsListInput = {}): Promise<{ page: Page<Team> }> {
   const query = toQuery({
     filter: { s: input.q, id: input.ids },
@@ -20,13 +20,13 @@ export async function fetchTeams(event: H3Event, input: TeamsListInput = {}): Pr
   return { page: toPage(data, (resource) => toDto(resource, TEAM_FIELDS)) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/teams/show-team */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/teams/retrieve-a-team */
 export async function fetchTeam(event: H3Event, id: string): Promise<{ team: Team }> {
   const { data } = await modularFetch<SingleDocument<TeamAttributes>>(event, { path: `/teams/${id}` });
   return { team: toDto(data.data, TEAM_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/teams/create-team */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/teams/create-a-team */
 export async function createTeam(event: H3Event, input: { name: string }): Promise<{ team: Team }> {
   const { data } = await modularFetch<SingleDocument<TeamAttributes>>(event, {
     path: '/teams',
@@ -36,7 +36,7 @@ export async function createTeam(event: H3Event, input: { name: string }): Promi
   return { team: toDto(data.data, TEAM_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/teams/update-team */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/teams/update-a-team */
 export async function updateTeam(event: H3Event, id: string, input: { name: string }): Promise<{ team: Team }> {
   const { data } = await modularFetch<SingleDocument<TeamAttributes>>(event, {
     path: `/teams/${id}`,
@@ -46,7 +46,7 @@ export async function updateTeam(event: H3Event, id: string, input: { name: stri
   return { team: toDto(data.data, TEAM_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/teams/delete-team */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/teams/delete-a-team */
 export async function deleteTeam(event: H3Event, id: string): Promise<void> {
   await modularFetch<undefined>(event, { path: `/teams/${id}`, method: 'DELETE' });
 }

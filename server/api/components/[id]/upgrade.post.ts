@@ -1,3 +1,5 @@
+import { MAX_SCHEDULE_DAYS } from '#shared/constants/site-actions';
+
 const ACTIONS = ['safe_upgrade', 'upgrade'] as const;
 
 export default defineEventHandler(async (event) => {
@@ -49,6 +51,12 @@ export default defineEventHandler(async (event) => {
 
     if (date.getTime() <= Date.now()) {
       throw createError({ statusCode: 400, statusMessage: 'Expected "scheduled_at" to be in the future.' });
+    }
+
+    const maxSchedule = Date.now() + MAX_SCHEDULE_DAYS * 24 * 60 * 60 * 1000;
+
+    if (date.getTime() > maxSchedule) {
+      throw createError({ statusCode: 400, statusMessage: `Expected "scheduled_at" to be at most ${MAX_SCHEDULE_DAYS} days in the future.` });
     }
 
     input.scheduled_at = body.scheduled_at;

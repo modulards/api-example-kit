@@ -123,7 +123,7 @@ function siteItemsFilter(input: SiteItemsListInput | SiteItemsSummaryInput) {
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/list-site-items */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/list-site-items */
 export async function fetchSiteItems(event: H3Event, input: SiteItemsListInput = {}): Promise<Page<SiteItem>> {
   const query = toQuery({
     filter: siteItemsFilter(input),
@@ -145,7 +145,7 @@ export async function fetchSiteItems(event: H3Event, input: SiteItemsListInput =
   return toPage(data, (resource) => toSiteItem(resource, data.included ?? [], SITE_ITEM_LIST_FIELDS));
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/show-site-item */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/retrieve-a-site-item */
 export async function fetchSiteItem(event: H3Event, id: string): Promise<{ item: SiteItem }> {
   const query = toQuery({
     include: ['site'],
@@ -163,7 +163,7 @@ export async function fetchSiteItem(event: H3Event, id: string): Promise<{ item:
   return { item: toSiteItem(data.data, data.included ?? []) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/summary */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/summarize-site-items */
 export async function fetchSiteItemsSummary(event: H3Event, input: SiteItemsSummaryInput = {}): Promise<{ summary: SiteItemsSummary }> {
   const query = toQuery({
     filter: siteItemsFilter(input),
@@ -201,7 +201,7 @@ export async function fetchSiteItemsSummary(event: H3Event, input: SiteItemsSumm
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/history */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/list-site-item-history */
 export async function fetchSiteItemHistory(event: H3Event, input: SiteItemHistoryListInput = {}): Promise<Page<SiteItemHistory>> {
   const query = toQuery({
     filter: {
@@ -224,7 +224,7 @@ export async function fetchSiteItemHistory(event: H3Event, input: SiteItemHistor
   return toPage(data, (resource) => toDto(resource, SITE_ITEM_HISTORY_FIELDS));
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/sync-site-items */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/sync-site-items */
 export async function syncSiteItems(event: H3Event, input: SiteSelectionInput): Promise<ManagerDispatchResult> {
   const { data } = await modularFetch<ManagerDispatchDocument>(event, {
     path: '/site-items/sync',

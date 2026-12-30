@@ -18,12 +18,12 @@ export const SITE_SCAN_FIELDS = [
 
 /**
  * The overview card only needs the newest five; `meta.total` still carries the full count.
- * @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-scans
+ * @see https://api.docs.modulards.com/modular-ds-public-api/malware-scanner/malware-scans/list-malware-scans
  */
 export async function fetchSiteScans(event: H3Event, siteId: string): Promise<Page<SiteScan>> {
-  const query = toQuery({ sort: '-created_at', perPage: 5 });
+  const query = toQuery({ filter: { site: [siteId] }, sort: '-created_at', perPage: 5 });
   const { data } = await modularFetch<CollectionDocument<SiteScanAttributes>>(event, {
-    path: `/sites/${siteId}/scans`,
+    path: '/site-scans',
     query,
   });
   return toPage(data, (resource) => toDto(resource, SITE_SCAN_FIELDS));

@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3';
 import { createError, getRouterParam } from 'h3';
+import { MAX_SITES_PER_ACTION } from '#shared/constants/site-actions';
 
 /** `getQuery` returns an array when a key repeats. */
 function firstOf(value: unknown): unknown {
@@ -18,7 +19,7 @@ export function readNumericRouteId(event: H3Event, label: NumericRouteIdLabel = 
   return id;
 }
 
-function toStringList(value: unknown): string[] {
+export function readStringList(value: unknown): string[] {
   if (value === undefined) {
     return [];
   }
@@ -70,7 +71,7 @@ export function readIntParam(
 }
 
 export function readEnumList<T extends string>(value: unknown, allowed: readonly T[]): T[] {
-  const items = toStringList(value);
+  const items = readStringList(value);
   const invalid = items.filter((item) => !allowed.includes(item as T));
 
   if (invalid.length > 0) {
@@ -84,7 +85,7 @@ export function readEnumList<T extends string>(value: unknown, allowed: readonly
 }
 
 export function readIdList(value: unknown): string[] {
-  const items = toStringList(value);
+  const items = readStringList(value);
   const invalid = items.filter((item) => !/^\d+$/.test(item));
 
   if (invalid.length > 0) {
@@ -126,8 +127,8 @@ export function readSiteSelection(value: unknown): number[] {
     throw createError({ statusCode: 400, statusMessage: 'At least one site must be selected.' });
   }
 
-  if (value.length > 200) {
-    throw createError({ statusCode: 400, statusMessage: 'Cannot select more than 200 sites.' });
+  if (value.length > MAX_SITES_PER_ACTION) {
+    throw createError({ statusCode: 400, statusMessage: `Cannot select more than ${MAX_SITES_PER_ACTION} sites.` });
   }
 
   const seen = new Set<number>();

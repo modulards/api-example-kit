@@ -1,34 +1,24 @@
 import { sentenceCase } from '#shared/utils/text';
 
-// The badge tone and the sites filter work per group; the proxy expands a group into its statuses.
-export const CONNECTED = ['established', 'maintaining'] as const;
-export const CONNECTING = ['pending', 'restoring'] as const;
-export const FAILED = [
-  'lost',
-] as const;
-
-export const SITE_CONNECTION_STATUSES = [...CONNECTED, ...CONNECTING, ...FAILED] as const;
-export type SiteConnectionStatus = typeof SITE_CONNECTION_STATUSES[number];
-
 type ConnectionStatusTone = 'success' | 'info' | 'error' | 'neutral';
 
+/** Any status outside these is a connector error code. */
+const STATUS_TONE: Record<string, ConnectionStatusTone> = {
+  established: 'success',
+  maintaining: 'success',
+  pending: 'info',
+  restoring: 'info',
+};
+
 export function connectionStatusTone(status: string | null): ConnectionStatusTone {
-  if ((CONNECTED as readonly string[]).includes(status ?? '')) {
-    return 'success';
+  if (status === null) {
+    return 'neutral';
   }
 
-  if ((CONNECTING as readonly string[]).includes(status ?? '')) {
-    return 'info';
-  }
-
-  if ((FAILED as readonly string[]).includes(status ?? '')) {
-    return 'error';
-  }
-
-  return 'neutral';
+  return STATUS_TONE[status] ?? 'error';
 }
 
-const LABEL_OVERRIDES: Partial<Record<SiteConnectionStatus, string>> = {
+const LABEL_OVERRIDES: Record<string, string> = {
   established: 'Connection established',
   lost: 'Connection lost',
 };
@@ -38,5 +28,5 @@ export function connectionStatusLabel(status: string | null): string {
     return 'No connection attempt';
   }
 
-  return LABEL_OVERRIDES[status as SiteConnectionStatus] ?? sentenceCase(status);
+  return LABEL_OVERRIDES[status] ?? sentenceCase(status);
 }

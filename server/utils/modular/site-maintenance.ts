@@ -20,7 +20,7 @@ export interface SiteMaintenanceInput {
   title?: string;
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/show-site-maintenance */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/maintenance/retrieve-a-website-s-maintenance-mode-settings */
 export async function fetchSiteMaintenance(event: H3Event, siteId: string): Promise<{ maintenance: SiteMaintenance }> {
   const { data } = await modularFetch<SingleDocument<SiteMaintenanceAttributes>>(event, {
     path: `/sites/${siteId}/maintenance`,
@@ -28,7 +28,7 @@ export async function fetchSiteMaintenance(event: H3Event, siteId: string): Prom
   return { maintenance: toSite(data.data, [], SITE_MAINTENANCE_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-maintenance */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/maintenance/update-a-website-s-maintenance-mode */
 export async function updateSiteMaintenance(
   event: H3Event,
   siteId: string,

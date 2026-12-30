@@ -171,7 +171,7 @@ const columns: TableColumn<SiteAction>[] = [
           <UEmpty
             icon="i-lucide-list-checks"
             :title="activeCount > 0 ? 'No activity matches these filters' : 'No action requests yet'"
-            :description="activeCount > 0 ? 'Try another search or clear the filters.' : 'Accepted requests appear here.'"
+            :description="activeCount > 0 ? 'Try another search or clear the filters.' : 'Accepted requests appear here. Finished actions are listed for your plan\'s history window.'"
             size="lg"
           />
         </template>

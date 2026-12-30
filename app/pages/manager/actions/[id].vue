@@ -87,7 +87,7 @@ watch(() => JSON.stringify(action.value?.visual_regression?.screenshots ?? null)
   failedScreenshots.value = { before: false, after: false, diff: false };
 });
 
-// `requires_action` says whether a decision is still open: https://api.docs.modulards.com/modular-ds-public-api/site-actions/show-site-action
+// `requires_action` says whether a decision is still open: https://api.docs.modulards.com/modular-ds-public-api/website-actions/operations/retrieve-a-site-action
 const canDecide = computed(() =>
   action.value?.type === 'manager.safe_upgrade'
   && action.value.status === 'requires_action'
@@ -197,7 +197,7 @@ async function confirmDecision(): Promise<void> {
           v-if="isNotFound"
           icon="i-lucide-search-x"
           title="This action doesn't exist or isn't in your account"
-          description="It may have been removed, or the link may be wrong."
+          description="It may have been removed, the link may be wrong, or it finished before your plan's history window."
           size="lg"
         >
           <template #actions>
@@ -218,7 +218,7 @@ async function confirmDecision(): Promise<void> {
             {{ title }}
           </h1>
           <UBadge :color="statusTone(action.status)" variant="soft" :label="statusLabel(action.status)" />
-          <span v-if="action.origin" class="text-meta text-muted">{{ sentenceCase(action.origin) }}</span>
+          <span v-if="action.origin" class="text-meta text-muted">{{ action.origin === 'api' ? 'API' : sentenceCase(action.origin) }}</span>
         </div>
 
         <UCard v-if="error" :ui="{ body: 'p-0 sm:p-0' }">

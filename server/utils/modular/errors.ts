@@ -74,7 +74,7 @@ export class ModularNoApiKeyError extends Error {
 }
 
 export function toH3Error(e: unknown): H3Error {
-  // A misconfigured base URL is already an H3 error; relabeling it would blame the API.
+  // Fetchers raise H3 errors for malformed responses; they pass through as they are.
   if (isError(e)) {
     return e;
   }

@@ -1,7 +1,6 @@
 import type { ResourceObject } from './jsonapi';
-import type { SiteConnectionStatus } from '../constants/connection-status';
 import type { MaintenanceStatus } from '../constants/maintenance';
-import type { SITE_ACTION_ITEM_TYPES, SITE_ACTION_ORIGINS, SITE_ACTION_STATUSES, SITE_ACTION_TYPES } from '../constants/site-actions';
+import type { SITE_ACTION_ORIGINS, SITE_ACTION_STATUSES } from '../constants/site-actions';
 import type { SiteItemStatus, SiteItemType } from '../constants/site-items';
 import type { UptimeAvailabilityWindowKey, UptimeStatus } from '../constants/uptime';
 import type { VulnerabilityComponentType, VulnerabilitySeverity } from '../constants/vulnerabilities';
@@ -10,7 +9,7 @@ export interface SiteAttributes {
   name: string;
   slug: string | null;
   provider: string | null;
-  connection_status: SiteConnectionStatus | null;
+  connection_status: string | null;
   is_connected: boolean;
   connector_version: string | null;
   scheme: string;
@@ -66,7 +65,6 @@ export interface SiteItemAttributes {
   is_hidden: boolean;
   has_error: boolean;
   vulnerabilities_exists: boolean | null;
-  /** @see https://api.docs.modulards.com/modular-ds-public-api/site-items/list-site-items */
   vulnerabilities_c_exists: boolean | null;
   created_at: string | null;
   updated_at: string | null;
@@ -89,32 +87,31 @@ export interface SiteItem extends SiteItemAttributes {
   site?: Pick<Site, 'id' | 'name'> | null;
 }
 
-export interface VulnerabilitySiteRef { id: number; name: string }
+export interface VulnerabilitySiteRef { id: string; name: string }
 export interface VulnerabilityComponentRef {
-  id: number;
+  id: string;
   name: string;
   type: VulnerabilityComponentType;
   slug: string;
 }
 
-export interface SiteVulnerabilityAttributes {
+export interface VulnerabilityAttributes {
   name: string;
   description: string | null;
-  severity: VulnerabilitySeverity;
-  /** @see https://api.docs.modulards.com/modular-ds-public-api/vulnerabilities/list-vulnerabilities */
+  severity: VulnerabilitySeverity | null;
+  /** @see https://api.docs.modulards.com/modular-ds-public-api/security-health/vulnerabilities/list-vulnerabilities */
   score: string | null;
   affected_version_range: string | null;
   unfixed: boolean;
   discovered_at: string | null;
   source_name: string | null;
   source_url: string | null;
-  site: VulnerabilitySiteRef;
-  component: VulnerabilityComponentRef;
 }
 
-export interface SiteVulnerability extends SiteVulnerabilityAttributes {
-  /** @see https://api.docs.modulards.com/modular-ds-public-api/vulnerabilities/list-vulnerabilities */
+export interface Vulnerability extends VulnerabilityAttributes {
   id: string;
+  sites: VulnerabilitySiteRef[];
+  component: VulnerabilityComponentRef | null;
 }
 
 export interface MaintenanceAttributes {
@@ -128,7 +125,7 @@ export interface MaintenanceAttributes {
 export interface SiteMaintenanceAttributes extends SiteAttributes, MaintenanceAttributes {}
 export interface SiteMaintenance extends Site, MaintenanceAttributes {}
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-note */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/update-a-website-s-note */
 export interface NoteAttributes { note: string | null }
 
 export interface SiteNoteAttributes extends SiteAttributes, NoteAttributes {}
@@ -149,7 +146,7 @@ export interface UptimeAvailabilityWindow {
 
 export type UptimeAvailability = Record<UptimeAvailabilityWindowKey, UptimeAvailabilityWindow>;
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/show-site-uptime */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/uptime-monitor/monitoring-results/retrieve-a-website-s-uptime */
 export interface SiteUptime {
   configured: boolean;
   enabled?: boolean | null;
@@ -157,7 +154,6 @@ export interface SiteUptime {
   status_since?: string | null;
   last_ping?: UptimeLastPing | null;
   availability?: UptimeAvailability | null;
-  site_id: number;
 }
 
 export interface CacheClearResult { status: 'requested' }
@@ -193,7 +189,7 @@ export interface SiteUptimeStatusAttributes {
 }
 
 export interface SiteUptimeStatus extends SiteUptimeStatusAttributes {
-  /** The monitor's id; link to sites through `site.id`. @see https://api.docs.modulards.com/modular-ds-public-api/uptime/list-uptime */
+  /** The monitor's id; link to sites through `site.id`. @see https://api.docs.modulards.com/modular-ds-public-api/uptime-monitor/monitoring-results/list-websites-uptime */
   id: string;
 }
 
@@ -205,7 +201,6 @@ export interface SiteHealthCheckAttributes {
   status: SiteHealthStatus;
   effective_status: SiteHealthStatus | null;
   label: string;
-  /** Escaped HTML. @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-health-checks */
   description: string;
   ignored_at: string | null;
   created_at: string;
@@ -214,9 +209,11 @@ export interface SiteHealthCheckAttributes {
 
 export interface SiteHealthCheck extends SiteHealthCheckAttributes { id: string }
 
+export type SiteBackupPhase = 'in_progress' | 'done' | 'failed' | 'excluded';
+
 export interface SiteBackupAttributes {
-  /** @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-backups */
-  status: string;
+  /** @see https://api.docs.modulards.com/modular-ds-public-api/backups/website-backups/list-backups */
+  phase: SiteBackupPhase;
   attempts: number;
   backup_type: string;
   method: string;
@@ -254,7 +251,7 @@ export type SiteScanVerdict = 'pending' | 'in_progress' | 'clean' | 'threats_fou
 export interface SiteScanAttributes {
   method: string;
   status: string;
-  /** @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-scans */
+  /** @see https://api.docs.modulards.com/modular-ds-public-api/malware-scanner/malware-scans/list-malware-scans */
   verdict: SiteScanVerdict;
   files_clean: number;
   files_malicious: number;
@@ -307,7 +304,7 @@ export interface SiteItemsSummary {
 }
 
 export interface SiteItemHistoryAttributes {
-  event: 'upgraded' | 'downgraded';
+  event: string;
   from_version: string | null;
   to_version: string | null;
   created_at: string | null;
@@ -341,12 +338,10 @@ export interface VisualRegression {
 
 export type SiteActionStatus = (typeof SITE_ACTION_STATUSES)[number];
 export type SiteActionOrigin = (typeof SITE_ACTION_ORIGINS)[number];
-export type SiteActionType = (typeof SITE_ACTION_TYPES)[number];
-export type SiteActionItemType = (typeof SITE_ACTION_ITEM_TYPES)[number];
 
 export interface SiteActionStep {
   id: string;
-  type: SiteActionItemType;
+  type: string;
   status: SiteActionStatus;
   started_at: string | null;
   completed_at: string | null;
@@ -355,7 +350,7 @@ export interface SiteActionStep {
 }
 
 export interface SiteActionAttributes {
-  type: SiteActionType;
+  type: string;
   status: SiteActionStatus;
   origin: SiteActionOrigin | null;
   site_id: number | null;
@@ -376,18 +371,10 @@ export interface SiteAction extends SiteActionAttributes {
   steps?: SiteActionStep[];
 }
 
-export type ManagerReasonCode
-  = | 'SITE_UNREACHABLE'
-    | 'UNSUPPORTED'
-    | 'NOT_FOUND'
-    | 'PERMISSION_DENIED'
-    | 'CONFLICT'
-    | 'ALREADY_APPLIED';
-
 export interface SkippedSite {
-  site_id: number;
+  site_id: number | null;
   site_name: string | null;
-  reason_code: ManagerReasonCode;
+  reason_code: string;
   message: string;
 }
 
@@ -473,13 +460,13 @@ export interface ConnectionPlugin {
 }
 
 export interface ManualConnection {
-  client_id: string | number;
+  client_id: string;
   reveal_url: string;
   expires_at: string;
 }
 
 export interface ConnectionVerification {
-  connection_status: SiteConnectionStatus;
+  connection_status: string;
   is_connected: boolean;
 }
 
@@ -540,7 +527,7 @@ export interface SiteActionsListInput {
   team?: string[];
   tags?: string[];
   component?: string;
-  type?: SiteActionType[];
+  type?: string[];
   status?: SiteActionStatus[];
   origin?: SiteActionOrigin[];
   scheduled?: boolean;

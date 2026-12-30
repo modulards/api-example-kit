@@ -19,12 +19,12 @@ export const SITE_BROKEN_LINK_FIELDS = [
 
 /**
  * The overview card only needs the newest five; `meta.total` still carries the full count.
- * @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-broken-links
+ * @see https://api.docs.modulards.com/modular-ds-public-api/broken-links-checker/issues/list-broken-link-issues
  */
 export async function fetchSiteBrokenLinks(event: H3Event, siteId: string): Promise<Page<SiteBrokenLinkIssue>> {
-  const query = toQuery({ sort: '-created_at', perPage: 5 });
+  const query = toQuery({ filter: { site: siteId }, sort: '-created_at', perPage: 5 });
   const { data } = await modularFetch<CollectionDocument<SiteBrokenLinkIssueAttributes>>(event, {
-    path: `/sites/${siteId}/broken-links`,
+    path: '/site-broken-link-issues',
     query,
   });
   return toPage(data, (resource) => toDto(resource, SITE_BROKEN_LINK_FIELDS));

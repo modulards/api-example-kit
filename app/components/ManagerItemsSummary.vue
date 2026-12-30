@@ -68,7 +68,7 @@ function vulnerabilitiesLine(count: number): string {
       >{{ summary.sites.with_updates }} with updates</span>
     </div>
 
-    <!-- Counts connected sites only: https://api.docs.modulards.com/modular-ds-public-api/site-items/summary -->
+    <!-- Counts connected sites only: https://api.docs.modulards.com/modular-ds-public-api/updater/installed-items/summarize-site-items -->
     <p class="mt-2 text-meta text-dimmed">
       Connected sites only — the list may include sites you cannot manage.
     </p>

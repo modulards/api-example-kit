@@ -44,6 +44,9 @@ async function requestStatus(status: 'active' | 'inactive'): Promise<void> {
     </template>
 
     <div class="flex flex-col gap-4">
+      <p class="text-meta text-muted">
+        A pause lasts only until the site's next inventory sync, which resumes collection when the site is eligible.
+      </p>
       <p v-if="isDisconnected" class="text-meta text-muted">
         Connect the site before changing this service.
       </p>

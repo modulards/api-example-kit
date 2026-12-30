@@ -197,6 +197,10 @@ function siteContextLabel(): string {
   </UDashboardToolbar>
 
   <div class="flex flex-col gap-5 px-4 py-6 sm:px-6">
+    <p class="text-meta text-muted">
+      Shows the last 14 days unless you pick a range, which can span at most 14 days.
+    </p>
+
     <p v-if="contextVisible" class="text-meta text-dimmed">
       Context: {{ siteContextLabel() }}
     </p>
@@ -215,7 +219,7 @@ function siteContextLabel(): string {
       >
         <template #empty>
           <UEmpty
-            :title="activeCount > 0 ? 'No version changes match these filters' : 'No version changes yet'"
+            :title="activeCount > 0 ? 'No version changes match these filters' : 'No version changes in this period'"
             description="Recorded upgrades and downgrades appear here."
           />
         </template>

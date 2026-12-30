@@ -24,7 +24,7 @@ export const SITE_SERVICE_STATUS_FIELDS = [
   'service_is_configured',
 ] as const satisfies readonly (keyof ServiceStatusAttributes)[];
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-service-status */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/feature-status/pause-or-resume-woocommerce-statistics */
 export async function updateSiteServiceStatus(
   event: H3Event,
   id: string,

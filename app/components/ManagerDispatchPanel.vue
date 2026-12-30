@@ -60,11 +60,13 @@ const skippedCount = computed(() => props.result?.skipped.length ?? 0);
           >
             <div class="flex items-center justify-between gap-3">
               <NuxtLink
+                v-if="skipped.site_id !== null"
                 :to="`/sites/${skipped.site_id}`"
                 class="truncate text-meta font-medium text-toned transition-colors hover:text-primary"
               >
                 {{ skippedSiteName(skipped) }}
               </NuxtLink>
+              <span v-else class="truncate text-meta font-medium text-toned">{{ skippedSiteName(skipped) }}</span>
               <span class="shrink-0 font-mono text-mono-sm text-dimmed">{{ skipped.reason_code }}</span>
             </div>
             <p class="text-meta text-muted">{{ skipped.message }}</p>

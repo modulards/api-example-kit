@@ -29,7 +29,7 @@ function onSaved(): void {
           <div class="mb-6 space-y-3 text-sm leading-6 text-muted">
             <p>
               Sign in to Modular DS, open My profile, choose API, then select <span class="font-medium text-default">Create key</span>.
-              A read-only key lets you explore the read views. Choose <span class="font-medium text-default">Read and write</span> to try write actions.
+              A read-only key opens every view your role allows. Choose <span class="font-medium text-default">Read and write</span> to connect sites and try write actions.
             </p>
             <p>
               Create, update, delete and Manager actions change real resources in your Modular DS account.

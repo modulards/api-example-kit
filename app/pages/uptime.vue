@@ -43,7 +43,7 @@ const columns: TableColumn<SiteUptimeStatus>[] = [
   { id: 'last_ping', header: 'Last check', meta: { class: { th: 'w-[190px] text-end', td: 'w-[190px] text-end' } } },
 ];
 
-// The row id is the monitor's, so links use `site.id`: https://api.docs.modulards.com/modular-ds-public-api/uptime/list-uptime
+// The row id is the monitor's, so links use `site.id`: https://api.docs.modulards.com/modular-ds-public-api/uptime-monitor/monitoring-results/list-websites-uptime
 function openSite(_event: Event, row: { original: SiteUptimeStatus }): void {
   navigateTo(`/sites/${row.original.site.id}`);
 }

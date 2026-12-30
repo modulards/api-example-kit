@@ -7,7 +7,7 @@ export const SITE_NOTE_FIELDS = [
   'note',
 ] as const satisfies readonly (keyof SiteNoteAttributes)[];
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-note */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/update-a-website-s-note */
 export async function updateSiteNote(event: H3Event, siteId: string, note: string | null): Promise<{ site: SiteNote }> {
   const { data } = await modularFetch<SingleDocument<SiteNoteAttributes>>(event, {
     path: `/sites/${siteId}/notes`,

@@ -9,7 +9,7 @@ export interface ApiQueryInput {
   fields?: Record<string, readonly string[]>;
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api for the filter, sort, page, include and fields conventions. */
+/** @see https://api.docs.modulards.com/filtering-and-sorting for the filter, sort, page, include and fields conventions. */
 export function toQuery(input: ApiQueryInput): ApiQuery {
   const query: ApiQuery = {};
 

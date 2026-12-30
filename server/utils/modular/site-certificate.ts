@@ -45,7 +45,7 @@ export function projectSiteCertificate(
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/show-site-certificate */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/security-health/certificates/retrieve-a-website-s-certificate */
 export async function fetchSiteCertificate(event: H3Event, siteId: string): Promise<{ certificate: SiteCertificate }> {
   const { data } = await modularFetch<SingleDocument<SiteCertificateAttributes>>(event, {
     path: `/sites/${siteId}/certificate`,

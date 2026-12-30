@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui';
-import type { SiteVulnerability } from '#shared/types/modular';
+import type { Vulnerability } from '#shared/types/modular';
 import type { VulnerabilityComponentType, VulnerabilitySeverity } from '#shared/constants/vulnerabilities';
 import { VULNERABILITY_COMPONENT_TYPES, VULNERABILITY_SEVERITIES } from '#shared/constants/vulnerabilities';
 
 useHead({ title: 'Vulnerabilities' });
+
+const VISIBLE_SITES = 3;
 
 const SEVERITY_LABEL: Record<VulnerabilitySeverity, string> = {
   c: 'Critical',
@@ -87,20 +89,16 @@ const vulnerabilities = computed(() => data.value?.items ?? []);
 const total = computed(() => data.value?.meta.total ?? 0);
 const totalLabel = computed(() => (total.value === 1 ? '1 vulnerability' : `${total.value} vulnerabilities`));
 
-const columns: TableColumn<SiteVulnerability>[] = [
+const columns: TableColumn<Vulnerability>[] = [
   { id: 'severity', header: 'Severity', meta: { class: { th: 'w-[140px]', td: 'w-[140px]' } } },
   { id: 'score', header: 'Score', meta: { class: { th: 'w-[120px]', td: 'w-[120px]' } } },
   { id: 'unfixed', header: 'Fix status', meta: { class: { th: 'w-[130px]', td: 'w-[130px]' } } },
   { id: 'name', header: 'Vulnerability', meta: { class: { th: 'min-w-[280px]', td: 'min-w-[280px] max-w-[380px]' } } },
-  { id: 'site', header: 'Site', meta: { class: { th: 'w-[200px]', td: 'w-[200px] max-w-[200px]' } } },
+  { id: 'sites', header: 'Sites', meta: { class: { th: 'w-[200px]', td: 'w-[200px] max-w-[200px]' } } },
   { id: 'component', header: 'Component', meta: { class: { th: 'w-[220px]', td: 'w-[220px] max-w-[220px]' } } },
   { id: 'affected_version_range', header: 'Affected version', meta: { class: { th: 'w-[170px]', td: 'w-[170px] max-w-[170px]' } } },
   { id: 'discovered_at', header: 'Discovered', meta: { class: { th: 'w-[140px] text-end', td: 'w-[140px] text-end' } } },
 ];
-
-function openSite(_event: Event, row: { original: SiteVulnerability }): void {
-  navigateTo(`/sites/${row.original.site.id}`);
-}
 </script>
 
 <template>
@@ -157,7 +155,6 @@ function openSite(_event: Event, row: { original: SiteVulnerability }): void {
           :loading="isLoading"
           loading-color="primary"
           loading-animation="carousel"
-          :on-select="openSite"
           :ui="{ th: 'px-4 sm:px-6', td: 'px-4 py-2.5 sm:px-6' }"
         >
           <template #severity-cell="{ row }">
@@ -190,15 +187,48 @@ function openSite(_event: Event, row: { original: SiteVulnerability }): void {
             </div>
           </template>
 
-          <template #site-cell="{ row }">
-            <span class="block truncate text-row text-highlighted" :title="row.original.site.name">{{ row.original.site.name }}</span>
+          <template #sites-cell="{ row }">
+            <div v-if="row.original.sites.length > 0" class="flex min-w-0 flex-col items-start gap-0.5">
+              <NuxtLink
+                v-for="site in row.original.sites.slice(0, VISIBLE_SITES)"
+                :key="site.id"
+                :to="`/sites/${site.id}`"
+                class="max-w-full truncate text-row text-highlighted transition-colors hover:text-primary"
+                :title="site.name"
+              >
+                {{ site.name }}
+              </NuxtLink>
+              <UPopover v-if="row.original.sites.length > VISIBLE_SITES">
+                <UButton
+                  color="neutral"
+                  variant="ghost"
+                  size="xs"
+                  :label="`+${row.original.sites.length - VISIBLE_SITES} more`"
+                />
+                <template #content>
+                  <ul class="flex max-h-64 w-64 flex-col gap-1 overflow-y-auto p-3">
+                    <li v-for="site in row.original.sites.slice(VISIBLE_SITES)" :key="site.id" class="flex min-w-0">
+                      <NuxtLink
+                        :to="`/sites/${site.id}`"
+                        class="truncate text-row text-highlighted transition-colors hover:text-primary"
+                        :title="site.name"
+                      >
+                        {{ site.name }}
+                      </NuxtLink>
+                    </li>
+                  </ul>
+                </template>
+              </UPopover>
+            </div>
+            <span v-else class="text-meta text-dimmed">—</span>
           </template>
 
           <template #component-cell="{ row }">
-            <div class="flex min-w-0 flex-col leading-tight">
+            <div v-if="row.original.component" class="flex min-w-0 flex-col leading-tight">
               <span class="truncate text-row text-toned" :title="row.original.component.name">{{ row.original.component.name }}</span>
               <span class="truncate text-eyebrow uppercase text-muted">{{ vulnerabilityComponentTypeLabel(row.original.component.type) }}</span>
             </div>
+            <span v-else class="text-meta text-dimmed">—</span>
           </template>
 
           <template #affected_version_range-cell="{ row }">

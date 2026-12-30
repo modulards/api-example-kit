@@ -23,7 +23,7 @@ async function resolveToken(event: H3Event, candidate: string | undefined): Prom
   return token;
 }
 
-/** Arrays become repeated keys, never comma-joined. @see https://api.docs.modulards.com/modular-ds-public-api */
+/** Arrays become repeated keys, never comma-joined. @see https://api.docs.modulards.com/filtering-and-sorting */
 function buildQueryString(query: Record<string, unknown> | undefined): string {
   if (!query) {
     return '';
@@ -64,7 +64,7 @@ export async function modularFetch<T>(event: H3Event, req: ModularRequest): Prom
   };
 
   if (req.body !== undefined) {
-    headers['Content-Type'] = 'application/vnd.api+json';
+    headers['Content-Type'] = 'application/json';
   }
 
   let response: Response;

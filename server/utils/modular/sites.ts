@@ -25,7 +25,7 @@ export const TEAM_FIELDS = [
   'updated_at',
 ] as const satisfies readonly (keyof TeamAttributes)[];
 
-function related<A>(resource: ResourceObject<unknown>, included: ResourceObject[], rel: string): ResourceObject<A>[] {
+export function related<A>(resource: ResourceObject<unknown>, included: ResourceObject[], rel: string): ResourceObject<A>[] {
   const data = resource.relationships?.[rel]?.data;
 
   if (!data) {
@@ -95,7 +95,7 @@ function sitesFilter(input: Pick<SitesListInput, 'q' | 'tags' | 'team' | 'connec
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-sites */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/list-websites */
 export async function fetchSites(event: H3Event, input: SitesListInput = {}): Promise<{ page: Page<Site> }> {
   const query = toQuery({
     filter: sitesFilter(input),
@@ -110,7 +110,7 @@ export async function fetchSites(event: H3Event, input: SitesListInput = {}): Pr
   return { page: toPage(data, (resource) => toSite(resource, data.included ?? [])) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/show-site */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/retrieve-a-website */
 export async function fetchSite(event: H3Event, id: string): Promise<{ site: Site }> {
   const query = toQuery({
     include: ['team', 'tags'],
@@ -120,7 +120,7 @@ export async function fetchSite(event: H3Event, id: string): Promise<{ site: Sit
   return { site: toSite(data.data, data.included ?? []) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/count-sites */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/count-websites */
 export async function countSites(event: H3Event, input: Omit<SitesListInput, 'page'> = {}): Promise<{ count: number }> {
   const query = toQuery({
     filter: sitesFilter(input),
@@ -132,7 +132,7 @@ export async function countSites(event: H3Event, input: Omit<SitesListInput, 'pa
   return { count: data.meta.count };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/create-site */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/create-a-website */
 export async function createSite(event: H3Event, input: CreateSiteInput): Promise<{ site: Site }> {
   const { data } = await modularFetch<SingleDocument<SiteAttributes>>(event, {
     path: '/sites',
@@ -142,7 +142,7 @@ export async function createSite(event: H3Event, input: CreateSiteInput): Promis
   return { site: toSite(data.data, []) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/update-a-website */
 export async function updateSite(event: H3Event, id: string, input: UpdateSiteInput): Promise<{ site: Site }> {
   const { data } = await modularFetch<SingleDocument<SiteAttributes>>(event, {
     path: `/sites/${id}`,
@@ -152,7 +152,7 @@ export async function updateSite(event: H3Event, id: string, input: UpdateSiteIn
   return { site: toSite(data.data, []) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/delete-site */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/delete-a-website */
 export async function deleteSite(event: H3Event, id: string): Promise<void> {
   await modularFetch(event, {
     path: `/sites/${id}`,

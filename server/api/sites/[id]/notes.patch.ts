@@ -1,6 +1,6 @@
 import { NOTE_MAX_LENGTH, noteLength } from '#shared/constants/notes';
 
-/** `null` clears the note. @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-note */
+/** `null` clears the note. @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/update-a-website-s-note */
 function readNote(body: unknown): string | null {
   const data = (body ?? {}) as Record<string, unknown>;
 

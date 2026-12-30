@@ -34,6 +34,11 @@ export function apiErrorTitle(error: unknown): string {
   const { code, errors } = apiErrorData(error);
 
   if (code === 'modular_api') {
+    // A business refusal repeats its machine-readable code as the title.
+    if (errors?.[0]?.code) {
+      return 'Request refused';
+    }
+
     return errors?.[0]?.title ?? 'API error';
   }
 
