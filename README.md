@@ -1,6 +1,6 @@
 # Modular DS API Example Kit
 
-An example Nuxt app for the [Modular DS public API](https://api.docs.modulards.com/). Each visitor enters their own API key, and every screen is backed by typed server routes that each make one request to the API. Use the [OpenAPI document](https://api.docs.modulards.com/openapi.json) as the reference for the full API; this app covers the operations listed below.
+An example Nuxt app for the [Modular DS public API](https://api.docs.modulards.com/). Each visitor enters their own API key, and every screen is backed by typed server routes that each make one request to the API. Use the [OpenAPI document](https://api.docs.modulards.com/openapi.json) as the reference for the full API; this app covers the operations listed below. The API is in beta, so check its [breaking changes](https://api.docs.modulards.com/breaking-changes).
 
 ## What it covers
 
@@ -14,7 +14,7 @@ Maintenance mode, cache clearing and Manager actions are applied asynchronously,
 
 ## API keys
 
-Create a key in Modular DS under My profile > API > Create key. A read-only key opens every view; creating, editing and Manager actions need a read and write key. Those actions change real data in your account, so there is no sandbox.
+Create a key in Modular DS under My profile > API > Create key. A read-only key opens every view your role allows; connecting sites, creating, editing and Manager actions need a read and write key. Those actions change real data in your account, so there is no sandbox.
 
 The key is verified, then stored encrypted in an HttpOnly session cookie for seven days. The server uses it to call the API and never sends it back to the browser.
 
