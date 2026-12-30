@@ -15,7 +15,7 @@ export const SITE_FAVORITE_FIELDS = [
   'is_favorite',
 ] as const satisfies readonly (keyof SiteAttributes)[];
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/update-site-favorite */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/star-or-unstar-a-website */
 export async function updateSiteFavorite(event: H3Event, id: string, favorite: boolean): Promise<{ favorite: boolean }> {
   const { data } = await modularFetch<FavoriteDocument>(event, {
     path: `/sites/${id}/favorite`,

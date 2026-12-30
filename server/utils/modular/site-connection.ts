@@ -34,7 +34,7 @@ interface ConnectionVerificationDocument {
   meta: ConnectionVerification;
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/connection/create-connection-plugin */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/connection/create-a-modular-connector-download-link */
 export async function createConnectionPlugin(event: H3Event, input: ConnectionPluginInput): Promise<ConnectionPlugin> {
   const body: Record<string, unknown> = { team: input.team };
 
@@ -60,7 +60,7 @@ export async function createConnectionPlugin(event: H3Event, input: ConnectionPl
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/connection/manual-connection-credentials */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/connection/retrieve-a-website-s-manual-connection-credentials */
 export async function fetchManualConnection(event: H3Event, id: string): Promise<ManualConnection> {
   const { data } = await modularFetch<ManualConnectionDocument>(event, {
     path: `/sites/${id}/connection/manual`,
@@ -72,7 +72,7 @@ export async function fetchManualConnection(event: H3Event, id: string): Promise
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/connection/verify-connection */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/connection/verify-a-website-s-connection */
 export async function verifySiteConnection(event: H3Event, id: string): Promise<ConnectionVerification> {
   const { data } = await modularFetch<ConnectionVerificationDocument>(event, {
     path: `/sites/${id}/connection/verify`,

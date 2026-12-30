@@ -37,12 +37,12 @@ function formatSize(bytes: number): string {
   return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
 }
 
-function backupStatusTone(backupStatus: string): 'success' | 'error' | 'neutral' {
-  if (backupStatus === 'completed') {
+function backupPhaseTone(phase: SiteBackupPhase): 'success' | 'error' | 'neutral' {
+  if (phase === 'done') {
     return 'success';
   }
 
-  if (backupStatus.startsWith('failed')) {
+  if (phase === 'failed') {
     return 'error';
   }
 
@@ -78,7 +78,7 @@ function backupStatusTone(backupStatus: string): 'success' | 'error' | 'neutral'
           <span class="truncate text-meta text-toned">{{ formatDateTime(backup.created_at) }}</span>
           <span class="truncate text-meta text-muted">{{ backup.backup_type }} · {{ formatSize(backup.size) }}</span>
         </div>
-        <UBadge :color="backupStatusTone(backup.status)" variant="soft" size="sm" :label="sentenceCase(backup.status)" />
+        <UBadge :color="backupPhaseTone(backup.phase)" variant="soft" size="sm" :label="sentenceCase(backup.phase)" />
       </li>
     </ul>
   </UCard>

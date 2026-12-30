@@ -40,7 +40,7 @@ async function onRemove(): Promise<void> {
         <template #description>
           <div class="flex flex-col gap-1">
             <p>
-              A read-only key lets you explore the read views. Create, update, delete and Manager
+              A read-only key opens every view your role allows. Connecting sites and create, update, delete and Manager
               actions require a read-and-write key and change real resources in your Modular DS account.
             </p>
             <p>

@@ -3,7 +3,7 @@ import type { CollectionDocument } from '#shared/types/jsonapi';
 import type { Page, SiteBackup, SiteBackupAttributes } from '#shared/types/modular';
 
 export const SITE_BACKUP_FIELDS = [
-  'status',
+  'phase',
   'attempts',
   'backup_type',
   'method',
@@ -17,12 +17,12 @@ export const SITE_BACKUP_FIELDS = [
 
 /**
  * The overview card only needs the newest five; `meta.total` still carries the full count.
- * @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-backups
+ * @see https://api.docs.modulards.com/modular-ds-public-api/backups/website-backups/list-backups
  */
 export async function fetchSiteBackups(event: H3Event, siteId: string): Promise<Page<SiteBackup>> {
-  const query = toQuery({ sort: '-created_at', perPage: 5 });
+  const query = toQuery({ filter: { site: [siteId] }, sort: '-created_at', perPage: 5 });
   const { data } = await modularFetch<CollectionDocument<SiteBackupAttributes>>(event, {
-    path: `/sites/${siteId}/backups`,
+    path: '/site-backups',
     query,
   });
   return toPage(data, (resource) => toDto(resource, SITE_BACKUP_FIELDS));

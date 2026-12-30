@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { DropdownMenuItem, TableColumn, TableRow } from '@nuxt/ui';
 import type { ManagerActionRequest } from '#shared/types/modular';
+import { MAX_SITES_PER_ACTION } from '#shared/constants/site-actions';
 
 type UpgradeMode = 'safe_upgrade' | 'upgrade';
 type BulkAction = ManagerActionRequest['action'];
-const MAX_SELECTED_SITES = 200;
 
 const props = defineProps<{
   items: SiteItem[];
@@ -147,8 +147,8 @@ function checkboxUnavailableReason(item: SiteItem): string | null {
     return reason;
   }
 
-  if (!isSelected(item) && selectedSiteIds.value.length >= MAX_SELECTED_SITES) {
-    return `Select no more than ${MAX_SELECTED_SITES} installations.`;
+  if (!isSelected(item) && selectedSiteIds.value.length >= MAX_SITES_PER_ACTION) {
+    return `Select no more than ${MAX_SITES_PER_ACTION} installations.`;
   }
 
   return null;
@@ -191,7 +191,7 @@ function toggleVisible(): void {
     return;
   }
 
-  selectedSiteIds.value = eligibleSiteIds.value.slice(0, MAX_SELECTED_SITES);
+  selectedSiteIds.value = eligibleSiteIds.value.slice(0, MAX_SITES_PER_ACTION);
 }
 
 function toggleItem(item: SiteItem, checked: boolean): void {

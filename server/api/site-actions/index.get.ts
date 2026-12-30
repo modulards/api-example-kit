@@ -1,4 +1,4 @@
-import { SITE_ACTION_ORIGINS, SITE_ACTION_STATUSES, SITE_ACTION_TYPES } from '#shared/constants/site-actions';
+import { SITE_ACTION_ORIGINS, SITE_ACTION_STATUSES } from '#shared/constants/site-actions';
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
     team: readIdList(query.team),
     tags: readIdList(query.tags),
     component: readOptionalString(query.component),
-    type: readEnumList(query.type, SITE_ACTION_TYPES),
+    type: readStringList(query.type),
     status: readEnumList(query.status, SITE_ACTION_STATUSES),
     origin: readEnumList(query.origin, SITE_ACTION_ORIGINS),
     scheduled: readBooleanParam(query.scheduled),

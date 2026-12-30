@@ -88,7 +88,7 @@ interface SiteSavedResult {
 }
 
 // The update response has no relationships, so the site is fetched again. A new URI needs
-// reconnecting, so the connection tab opens. https://api.docs.modulards.com/modular-ds-public-api/sites/update-site
+// reconnecting, so the connection tab opens. https://api.docs.modulards.com/modular-ds-public-api/websites/manage-websites/update-a-website
 async function onSiteSaved(result: SiteSavedResult): Promise<void> {
   if (result.connectionRequired) {
     activeTab.value = 'connection';

@@ -2,7 +2,7 @@ import type { WritableComputedRef } from 'vue';
 
 /**
  * Filters live in `route.query` so every view is linkable and back/forward works. Values are
- * always lists, like the API's `filter[name][]`: https://api.docs.modulards.com/modular-ds-public-api
+ * always lists, like the API's `filter[name][]`: https://api.docs.modulards.com/filtering-and-sorting
  */
 export function useListFilters<K extends string>(keys: readonly K[]) {
   const route = useRoute();

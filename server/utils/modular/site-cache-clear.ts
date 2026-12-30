@@ -7,7 +7,7 @@ export const CACHE_CLEAR_FIELDS = [
   'status',
 ] as const satisfies readonly (keyof CacheClearResult)[];
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/sites/clear-site-cache */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/maintenance/clear-a-website-s-cache */
 export async function clearSiteCache(event: H3Event, siteId: string): Promise<{ result: CacheClearResult }> {
   const { data } = await modularFetch<MetaDocument<CacheClearResult> & { meta: CacheClearResult }>(event, {
     path: `/sites/${siteId}/cache-clear`,

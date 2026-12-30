@@ -36,7 +36,7 @@ export interface UptimePortfolioListInput {
   page?: number;
 }
 
-/** Sends no sort: the default order is already worst-first. @see https://api.docs.modulards.com/modular-ds-public-api/uptime/list-uptime */
+/** Sends no sort: the default order is already worst-first. @see https://api.docs.modulards.com/modular-ds-public-api/uptime-monitor/monitoring-results/list-websites-uptime */
 export async function fetchUptimePortfolio(
   event: H3Event,
   input: UptimePortfolioListInput = {},

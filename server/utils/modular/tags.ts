@@ -15,7 +15,7 @@ export function normalizeTagColor(value: string): string {
   return value.trim();
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/tags/list-tags */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/tags/list-tags */
 export async function fetchTags(event: H3Event, input: TagsListInput = {}): Promise<{ page: Page<Tag> }> {
   const query = toQuery({
     filter: { s: input.q },
@@ -27,13 +27,13 @@ export async function fetchTags(event: H3Event, input: TagsListInput = {}): Prom
   return { page: toPage(data, (resource) => toDto(resource, TAG_FIELDS)) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/tags/show-tag */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/tags/retrieve-a-tag */
 export async function fetchTag(event: H3Event, id: string): Promise<{ tag: Tag }> {
   const { data } = await modularFetch<SingleDocument<TagAttributes>>(event, { path: `/tags/${id}` });
   return { tag: toDto(data.data, TAG_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/tags/create-tag */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/tags/create-a-tag */
 export async function createTag(event: H3Event, input: { name: string; color: string }): Promise<{ tag: Tag }> {
   const { data } = await modularFetch<SingleDocument<TagAttributes>>(event, {
     path: '/tags',
@@ -46,7 +46,7 @@ export async function createTag(event: H3Event, input: { name: string; color: st
   return { tag: toDto(data.data, TAG_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/tags/update-tag */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/tags/update-a-tag */
 export async function updateTag(
   event: H3Event,
   id: string,
@@ -64,7 +64,7 @@ export async function updateTag(
   return { tag: toDto(data.data, TAG_FIELDS) };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/tags/delete-tag */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/websites/tags/delete-a-tag */
 export async function deleteTag(event: H3Event, id: string): Promise<void> {
   await modularFetch<undefined>(event, { path: `/tags/${id}`, method: 'DELETE' });
 }

@@ -31,15 +31,32 @@ export default defineEventHandler(async (event): Promise<{ saved: true }> => {
   try {
     await probeApiKey(event, token);
   } catch (e) {
-    if (e instanceof ModularApiError && (e.status === 401 || e.status === 403)) {
+    // Upstream details are dropped because they could echo the candidate key.
+    if (e instanceof ModularApiError && e.status === 401) {
       throw createError({
-        statusCode: e.status,
+        statusCode: 401,
         statusMessage: 'The API rejected this key.',
         data: { code: 'invalid_api_key' },
       });
     }
 
-    // Only a 401/403 means a bad key; a transport failure must not read as one.
+    if (e instanceof ModularApiError && e.status === 403) {
+      throw createError({
+        statusCode: 403,
+        statusMessage: 'The API refused this key. Check that the Public API is enabled for the organization.',
+        data: { code: 'forbidden' },
+      });
+    }
+
+    if (e instanceof ModularApiError && e.status === 409) {
+      throw createError({
+        statusCode: 409,
+        statusMessage: 'The organization cannot use the API right now. Check its plan, subscription and request quota in Modular DS.',
+        data: { code: 'modular_api' },
+      });
+    }
+
+    // A transport failure must not read as a bad key.
     if (e instanceof ModularTransportError) {
       throw createError({
         statusCode: 502,
@@ -51,7 +68,6 @@ export default defineEventHandler(async (event): Promise<{ saved: true }> => {
     const error = toH3Error(e);
 
     if (e instanceof ModularApiError) {
-      // Upstream details are dropped because they could echo the candidate key.
       const data = error.data as { code: string };
       error.data = { code: data.code };
     }

@@ -45,7 +45,7 @@ function componentsFilter(input: ComponentsListInput) {
   };
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/components/list-components */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/components/list-components */
 export async function fetchComponents(event: H3Event, input: ComponentsListInput = {}): Promise<Page<ComponentDto>> {
   const query = toQuery({
     filter: componentsFilter(input),
@@ -61,7 +61,7 @@ export async function fetchComponents(event: H3Event, input: ComponentsListInput
   return toPage(data, (resource) => toDto(resource, COMPONENT_FIELDS));
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/components/upgrade-component */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/components/update-a-component-on-websites */
 export async function upgradeComponent(event: H3Event, id: string, input: ComponentUpgradeInput): Promise<ManagerDispatchResult> {
   const { data } = await modularFetch<ManagerDispatchDocument>(event, {
     path: `/components/${id}/upgrade`,
@@ -71,7 +71,7 @@ export async function upgradeComponent(event: H3Event, id: string, input: Compon
   return toManagerDispatch(data);
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/components/manage-component */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/components/activate-or-deactivate-a-component-on-websites */
 export async function manageComponent(event: H3Event, id: string, input: ComponentManageInput): Promise<ManagerDispatchResult> {
   const { data } = await modularFetch<ManagerDispatchDocument>(event, {
     path: `/components/${id}/manage`,
@@ -81,7 +81,7 @@ export async function manageComponent(event: H3Event, id: string, input: Compone
   return toManagerDispatch(data);
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/components/uninstall-component */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/components/uninstall-a-component-from-websites */
 export async function uninstallComponent(event: H3Event, id: string, input: SiteSelectionInput): Promise<ManagerDispatchResult> {
   const { data } = await modularFetch<ManagerDispatchDocument>(event, {
     path: `/components/${id}/uninstall`,
@@ -91,7 +91,7 @@ export async function uninstallComponent(event: H3Event, id: string, input: Site
   return toManagerDispatch(data);
 }
 
-/** @see https://api.docs.modulards.com/modular-ds-public-api/components/install-component */
+/** @see https://api.docs.modulards.com/modular-ds-public-api/updater/components/install-a-component-on-websites */
 export async function installComponent(event: H3Event, input: ComponentInstallInput): Promise<ManagerDispatchResult> {
   const { data } = await modularFetch<ManagerDispatchDocument>(event, {
     path: '/components/install',

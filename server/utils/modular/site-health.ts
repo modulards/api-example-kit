@@ -16,7 +16,7 @@ export const SITE_HEALTH_FIELDS = [
 
 /**
  * The overview card only needs the newest five; `meta.total` still carries the full count.
- * @see https://api.docs.modulards.com/modular-ds-public-api/sites/list-site-health-checks
+ * @see https://api.docs.modulards.com/modular-ds-public-api/security-health/health-checks/list-a-website-s-site-health-checks
  */
 export async function fetchSiteHealthChecks(event: H3Event, siteId: string): Promise<Page<SiteHealthCheck>> {
   const query = toQuery({ sort: '-created_at', perPage: 5 });

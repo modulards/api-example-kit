@@ -1,7 +1,12 @@
 import type { H3Event } from 'h3';
 import type { VulnerabilityComponentType, VulnerabilitySeverity } from '#shared/constants/vulnerabilities';
 import type { CollectionDocument, ResourceObject } from '#shared/types/jsonapi';
-import type { Page, SiteVulnerability, SiteVulnerabilityAttributes } from '#shared/types/modular';
+import type {
+  Page,
+  Vulnerability,
+  VulnerabilityAttributes,
+  VulnerabilityComponentRef,
+} from '#shared/types/modular';
 
 export const VULNERABILITY_FIELDS = [
   'name',
@@ -13,27 +18,26 @@ export const VULNERABILITY_FIELDS = [
   'discovered_at',
   'source_name',
   'source_url',
-  'site',
-  'component',
-] as const satisfies readonly (keyof SiteVulnerabilityAttributes)[];
+] as const satisfies readonly (keyof VulnerabilityAttributes)[];
 
-export function toSiteVulnerability(
-  resource: ResourceObject<SiteVulnerabilityAttributes>,
-): SiteVulnerability {
-  const vulnerability = toDto(resource, VULNERABILITY_FIELDS);
+export function toVulnerability(
+  resource: ResourceObject<VulnerabilityAttributes>,
+  included: ResourceObject[] = [],
+): Vulnerability {
+  const sites = related<{ name: string }>(resource, included, 'sites');
+  const component = related<Omit<VulnerabilityComponentRef, 'id'>>(resource, included, 'component')[0];
 
   return {
-    ...vulnerability,
-    site: {
-      id: vulnerability.site.id,
-      name: vulnerability.site.name,
-    },
-    component: {
-      id: vulnerability.component.id,
-      name: vulnerability.component.name,
-      type: vulnerability.component.type,
-      slug: vulnerability.component.slug,
-    },
+    ...toDto(resource, VULNERABILITY_FIELDS),
+    sites: sites.map((site) => ({ id: site.id, name: site.attributes?.name ?? '' })),
+    component: component?.attributes
+      ? {
+          id: component.id,
+          name: component.attributes.name,
+          type: component.attributes.type,
+          slug: component.attributes.slug,
+        }
+      : null,
   };
 }
 
@@ -43,15 +47,17 @@ export interface VulnerabilitiesListInput {
   page?: number;
 }
 
-/** Sends no sort: the default order is already worst-first. @see https://api.docs.modulards.com/modular-ds-public-api/vulnerabilities/list-vulnerabilities */
-export async function fetchVulnerabilities(event: H3Event, input: VulnerabilitiesListInput = {}): Promise<Page<SiteVulnerability>> {
+/** Sends no sort: the default order is already worst-first. @see https://api.docs.modulards.com/modular-ds-public-api/security-health/vulnerabilities/list-vulnerabilities */
+export async function fetchVulnerabilities(event: H3Event, input: VulnerabilitiesListInput = {}): Promise<Page<Vulnerability>> {
   const query = toQuery({
     filter: { severity: input.severity, component_type: input.componentType },
     page: input.page,
+    include: ['sites', 'component'],
+    fields: { vulnerabilities: VULNERABILITY_FIELDS, sites: ['name'] },
   });
-  const { data } = await modularFetch<CollectionDocument<SiteVulnerabilityAttributes>>(event, {
+  const { data } = await modularFetch<CollectionDocument<VulnerabilityAttributes>>(event, {
     path: '/vulnerabilities',
     query,
   });
-  return toPage(data, toSiteVulnerability);
+  return toPage(data, (resource) => toVulnerability(resource, data.included ?? []));
 }
